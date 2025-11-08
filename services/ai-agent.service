@@ -1,0 +1,12 @@
+[Unit]
+Description=AI Linux Agent (User)
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash -lc 'source /path/to/.venv/bin/activate && uvicorn api.server:app --host 127.0.0.1 --port 8848'
+Restart=on-failure
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target
